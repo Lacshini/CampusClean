@@ -12,7 +12,7 @@ const server = http.createServer(app);
 
 initSocket(server);
 
-app.use(cors({ origin: process.env.CLIENT_URL, credentials: true }));
+app.use(cors({ origin: '*', credentials: false }));
 app.use(express.json());
 
 app.use('/api/auth', require('./routes/auth'));
