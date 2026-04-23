@@ -7,6 +7,7 @@ import './index.css';
 import Login from './pages/Login';
 import Register from './pages/Register';
 import RatePage from './pages/RatePage';
+import HomePage from './pages/HomePage';
 import AppShell from './components/AppShell';
 
 import StudentHome from './dashboards/StudentHome';
@@ -30,14 +31,15 @@ const RoleRoute = ({ children, roles }) => {
 const HomeRedirect = () => {
   const { user, loading } = useAuth();
   if (loading) return null;
-  if (!user) return <Navigate to="/login" replace />;
+  if (!user) return <Navigate to="/home" replace />;
   const map = { student: '/student', mgs_worker: '/worker', admin: '/admin', faculty: '/faculty' };
-  return <Navigate to={map[user.role] || '/login'} replace />;
+  return <Navigate to={map[user.role] || '/home'} replace />;
 };
 
 function AppRoutes() {
   return (
     <Routes>
+      <Route path="/home" element={<HomePage />} />
       <Route path="/login" element={<Login />} />
       <Route path="/register" element={<Register />} />
       <Route path="/rate/:locationId" element={<RatePage />} />
